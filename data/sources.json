@@ -1,23 +1,14 @@
 {
- "checked": "2026-12-04T09:00:00Z",
+ "checked": "2026-12-05T09:28:48.018Z",
  "sources": [
   {
    "id": "defensepost",
    "name": "The Defense Post",
    "site": "https://thedefensepost.com",
-   "feed": "https://thedefensepost.com/feed/",
-   "status": "ok",
+   "feed": null,
+   "status": "error",
    "fresh": 0,
-   "checked": "2026-12-04T09:00:00Z"
-  },
-  {
-   "id": "nextgen",
-   "name": "NextGen Defense",
-   "site": "https://nextgendefense.com",
-   "feed": "https://nextgendefense.com/feed/",
-   "status": "ok",
-   "fresh": 0,
-   "checked": "2026-12-04T09:00:00Z"
+   "checked": "2026-12-05T09:28:48.018Z"
   },
   {
    "id": "militaryai",
@@ -25,8 +16,17 @@
    "site": "https://militaryai.ai",
    "feed": "https://militaryai.ai/feed/",
    "status": "ok",
-   "fresh": 0,
-   "checked": "2026-12-04T09:00:00Z"
+   "fresh": 10,
+   "checked": "2026-12-05T09:28:48.018Z"
+  },
+  {
+   "id": "nextgen",
+   "name": "NextGen Defense",
+   "site": "https://nextgendefense.com",
+   "feed": "https://nextgendefense.com/feed/",
+   "status": "ok",
+   "fresh": 10,
+   "checked": "2026-12-05T09:28:48.018Z"
   }
  ]
 }
