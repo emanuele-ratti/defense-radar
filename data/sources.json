@@ -1,0 +1,32 @@
+{
+ "checked": "2026-12-04T09:00:00Z",
+ "sources": [
+  {
+   "id": "defensepost",
+   "name": "The Defense Post",
+   "site": "https://thedefensepost.com",
+   "feed": "https://thedefensepost.com/feed/",
+   "status": "ok",
+   "fresh": 0,
+   "checked": "2026-12-04T09:00:00Z"
+  },
+  {
+   "id": "nextgen",
+   "name": "NextGen Defense",
+   "site": "https://nextgendefense.com",
+   "feed": "https://nextgendefense.com/feed/",
+   "status": "ok",
+   "fresh": 0,
+   "checked": "2026-12-04T09:00:00Z"
+  },
+  {
+   "id": "militaryai",
+   "name": "Military AI",
+   "site": "https://militaryai.ai",
+   "feed": "https://militaryai.ai/feed/",
+   "status": "ok",
+   "fresh": 0,
+   "checked": "2026-12-04T09:00:00Z"
+  }
+ ]
+}

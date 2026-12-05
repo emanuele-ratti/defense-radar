@@ -1,0 +1,522 @@
+{
+"Lockheed Martin": [
+"LMT",
+"NYSE",
+"Lockheed",
+"Sikorsky"
+],
+"RTX": [
+"RTX",
+"NYSE",
+"Raytheon",
+"Pratt & Whitney",
+"Collins Aerospace"
+],
+"Northrop Grumman": [
+"NOC",
+"NYSE",
+"Northrop"
+],
+"General Dynamics": [
+"GD",
+"NYSE",
+"Gulfstream",
+"Electric Boat",
+"GDLS"
+],
+"Boeing": [
+"BA",
+"NYSE"
+],
+"L3Harris": [
+"LHX",
+"NYSE",
+"Aerojet"
+],
+"Huntington Ingalls": [
+"HII",
+"NYSE",
+"HII"
+],
+"Leidos": [
+"LDOS",
+"NYSE"
+],
+"Booz Allen": [
+"BAH",
+"NYSE"
+],
+"CACI": [
+"CACI",
+"NYSE"
+],
+"SAIC": [
+"SAIC",
+"NASDAQ",
+"Science Applications"
+],
+"Parsons": [
+"PSN",
+"NYSE"
+],
+"Amentum": [
+"AMTM",
+"NYSE"
+],
+"Textron": [
+"TXT",
+"NYSE",
+"Bell Textron"
+],
+"Kratos": [
+"KTOS",
+"NASDAQ"
+],
+"AeroVironment": [
+"AVAV",
+"NASDAQ"
+],
+"Palantir": [
+"PLTR",
+"NASDAQ"
+],
+"BigBear.ai": [
+"BBAI",
+"NYSE"
+],
+"Red Cat": [
+"RCAT",
+"NASDAQ",
+"Teal Drones"
+],
+"Palladyne AI": [
+"PDYN",
+"NASDAQ",
+"Palladyne"
+],
+"ParaZero": [
+"PRZO",
+"NASDAQ"
+],
+"Ondas": [
+"ONDS",
+"NASDAQ",
+"American Robotics",
+"Airobotics"
+],
+"Draganfly": [
+"DPRO",
+"NASDAQ"
+],
+"Mercury Systems": [
+"MRCY",
+"NASDAQ"
+],
+"Curtiss-Wright": [
+"CW",
+"NYSE"
+],
+"Teledyne": [
+"TDY",
+"NYSE",
+"FLIR"
+],
+"Honeywell": [
+"HON",
+"NASDAQ"
+],
+"GE Aerospace": [
+"GE",
+"NYSE"
+],
+"BWX Technologies": [
+"BWXT",
+"NYSE"
+],
+"V2X": [
+"VVX",
+"NYSE"
+],
+"Rocket Lab": [
+"RKLB",
+"NASDAQ"
+],
+"BlackSky": [
+"BKSY",
+"NYSE"
+],
+"Planet Labs": [
+"PL",
+"NYSE"
+],
+"Redwire": [
+"RDW",
+"NYSE"
+],
+"Intuitive Machines": [
+"LUNR",
+"NASDAQ"
+],
+"AST SpaceMobile": [
+"ASTS",
+"NASDAQ"
+],
+"Voyager Technologies": [
+"VOYG",
+"NYSE"
+],
+"Karman": [
+"KRMN",
+"NYSE"
+],
+"Axon": [
+"AXON",
+"NASDAQ"
+],
+"Genasys": [
+"GNSS",
+"NASDAQ"
+],
+"C3 AI": [
+"AI",
+"NYSE",
+"C3.ai"
+],
+"NVIDIA": [
+"NVDA",
+"NASDAQ",
+"Nvidia"
+],
+"Microsoft": [
+"MSFT",
+"NASDAQ"
+],
+"Alphabet": [
+"GOOGL",
+"NASDAQ",
+"Google"
+],
+"Amazon": [
+"AMZN",
+"NASDAQ",
+"AWS"
+],
+"Oracle": [
+"ORCL",
+"NYSE"
+],
+"Cisco": [
+"CSCO",
+"NASDAQ"
+],
+"Vertiv": [
+"VRT",
+"NYSE"
+],
+"Intel": [
+"INTC",
+"NASDAQ"
+],
+"Ford": [
+"F",
+"NYSE"
+],
+"General Motors": [
+"GM",
+"NYSE",
+"GM Defense"
+],
+"Oshkosh": [
+"OSK",
+"NYSE"
+],
+"Spirit AeroSystems": [
+"SPR",
+"NYSE"
+],
+"Moog": [
+"MOG.A",
+"NYSE"
+],
+"Hexcel": [
+"HXL",
+"NYSE"
+],
+"Howmet": [
+"HWM",
+"NYSE"
+],
+"TransDigm": [
+"TDG",
+"NYSE"
+],
+"Ducommun": [
+"DCO",
+"NYSE"
+],
+"Astronics": [
+"ATRO",
+"NASDAQ"
+],
+"BAE Systems": [
+"BA.",
+"LSE",
+"BAE"
+],
+"Rolls-Royce": [
+"RR.",
+"LSE"
+],
+"QinetiQ": [
+"QQ.",
+"LSE"
+],
+"Babcock": [
+"BAB",
+"LSE"
+],
+"Chemring": [
+"CHG",
+"LSE"
+],
+"Cohort": [
+"CHRT",
+"LSE"
+],
+"Avon Protection": [
+"AVON",
+"LSE",
+"Avon Technologies"
+],
+"Leonardo": [
+"LDO",
+"BIT"
+],
+"Leonardo DRS": [
+"DRS",
+"NASDAQ",
+"DRS"
+],
+"Fincantieri": [
+"FCT",
+"BIT"
+],
+"Avio": [
+"AVIO",
+"BIT"
+],
+"Thales": [
+"HO",
+"EPA"
+],
+"Safran": [
+"SAF",
+"EPA"
+],
+"Dassault Aviation": [
+"AM",
+"EPA",
+"Dassault"
+],
+"Airbus": [
+"AIR",
+"EPA"
+],
+"Exail": [
+"EXA",
+"EPA",
+"iXblue"
+],
+"Lumibird": [
+"LBIRD",
+"EPA"
+],
+"Eutelsat": [
+"ETL",
+"EPA",
+"OneWeb"
+],
+"Rheinmetall": [
+"RHM",
+"XETRA"
+],
+"Hensoldt": [
+"HAG",
+"XETRA"
+],
+"Renk": [
+"R3NK",
+"XETRA"
+],
+"TKMS": [
+"TKMS",
+"XETRA",
+"thyssenkrupp Marine"
+],
+"thyssenkrupp": [
+"TKA",
+"XETRA"
+],
+"Deutsche Telekom": [
+"DTE",
+"XETRA"
+],
+"Saab": [
+"SAAB-B",
+"STO"
+],
+"Kongsberg": [
+"KOG",
+"OSE",
+"Kongsberg Defence"
+],
+"Indra": [
+"IDR",
+"BME"
+],
+"Theon": [
+"THEON",
+"AMS"
+],
+"CSG": [
+"CSG",
+"AMS",
+"Czechoslovak Group"
+],
+"Nokia": [
+"NOKIA",
+"HEL"
+],
+"Ericsson": [
+"ERIC-B",
+"STO"
+],
+"Elbit Systems": [
+"ESLT",
+"NASDAQ",
+"Elbit"
+],
+"Hanwha Aerospace": [
+"012450",
+"KRX",
+"Hanwha"
+],
+"Hanwha Ocean": [
+"042660",
+"KRX"
+],
+"Hanwha Systems": [
+"272210",
+"KRX"
+],
+"Korea Aerospace Industries": [
+"047810",
+"KRX",
+"KAI"
+],
+"LIG Nex1": [
+"079550",
+"KRX"
+],
+"Hyundai Rotem": [
+"064350",
+"KRX"
+],
+"HD Hyundai Heavy": [
+"329180",
+"KRX"
+],
+"Samsung": [
+"005930",
+"KRX"
+],
+"SK Telecom": [
+"017670",
+"KRX"
+],
+"Naver": [
+"035420",
+"KRX",
+"Naver Cloud"
+],
+"Mitsubishi Heavy Industries": [
+"7011",
+"TSE",
+"MHI"
+],
+"Kawasaki Heavy": [
+"7012",
+"TSE"
+],
+"IHI": [
+"7013",
+"TSE"
+],
+"Fujitsu": [
+"6702",
+"TSE"
+],
+"NEC": [
+"6701",
+"TSE"
+],
+"Terra Drone": [
+"278A",
+"TSE"
+],
+"Bharat Electronics": [
+"BEL",
+"NSE"
+],
+"Hindustan Aeronautics": [
+"HAL",
+"NSE"
+],
+"Larsen & Toubro": [
+"LT",
+"NSE",
+"L&T"
+],
+"Bharat Dynamics": [
+"BDL",
+"NSE"
+],
+"Mazagon Dock": [
+"MAZDOCK",
+"NSE"
+],
+"Aselsan": [
+"ASELS",
+"BIST"
+],
+"Austal": [
+"ASB",
+"ASX"
+],
+"DroneShield": [
+"DRO",
+"ASX"
+],
+"Electro Optic Systems": [
+"EOS",
+"ASX",
+"EOS"
+],
+"CAE": [
+"CAE",
+"NYSE"
+],
+"MDA Space": [
+"MDA",
+"TSX",
+"MDA"
+],
+"Embraer": [
+"EMBJ",
+"NYSE"
+],
+"ST Engineering": [
+"S63",
+"SGX"
+]
+}
