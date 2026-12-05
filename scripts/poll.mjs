@@ -41,20 +41,23 @@ const decode = s => s.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/<[^>
   .replace(/&#8217;|&rsquo;/g, '’').replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ').trim();
 const tag = (xml, t) => decode((xml.match(new RegExp(`<${t}[^>]*>([\\s\\S]*?)</${t}>`)) || [, ''])[1]);
 
-const day = s => { const d = new Date(s); return isNaN(d) ? new Date().toISOString().slice(0, 10) : d.toISOString().slice(0, 10); };
+// Orario esatto di pubblicazione (ISO, UTC) + giorno. Se il feed non ha una data valida usa "adesso".
+const when = s => { const d = new Date(s); const iso = (isNaN(d) ? new Date() : d).toISOString(); return { published: iso, date: iso.slice(0, 10) }; };
 function parse(xml, source) {
   const rss = [...xml.matchAll(/<item[\s>]([\s\S]*?)<\/item>/g)].map(([, it]) => ({
     source, title: tag(it, 'title'), url: tag(it, 'link'),
-    date: day(tag(it, 'pubDate') || tag(it, 'dc:date')),
+    ...when(tag(it, 'pubDate') || tag(it, 'dc:date')),
     summary: tag(it, 'description').split(' ').slice(0, 30).join(' '),
   }));
   if (rss.length) return rss;
   return [...xml.matchAll(/<entry[\s>]([\s\S]*?)<\/entry>/g)].map(([, it]) => ({ // Atom
     source, title: tag(it, 'title'), url: (it.match(/<link[^>]*href="([^"]+)"/) || [, ''])[1],
-    date: day(tag(it, 'published') || tag(it, 'updated')),
+    ...when(tag(it, 'published') || tag(it, 'updated')),
     summary: (tag(it, 'summary') || tag(it, 'content')).split(' ').slice(0, 30).join(' '),
   }));
 }
+// Ordinamento cronologico: orario esatto; le notizie senza orario vanno in fondo alla loro giornata.
+const key = n => n.published || `${n.date}T00:00:00.000Z`;
 
 const UA = { headers: { 'user-agent': 'Mozilla/5.0 DefenseRadar/0.2' } };
 const isFeed = x => /<(rss|feed|rdf:RDF)[\s>]/.test(x);
@@ -129,7 +132,8 @@ for (const file of fs.readdirSync(SRC_DIR).filter(f => f.endsWith('.json')).sort
     if (!known.has(id)) silent.add(id); // fonte nuova: importa lo storico senza notifiche
     for (const a of parse(xml, id)) if (a.url && !seen.has(a.url)) { seen.add(a.url); a.added = now; fresh.push(a); n++; }
   }
-  index.push({ id, name: src.name, site: src.site, feed, status: xml ? 'ok' : 'error', fresh: n, checked: now });
+  index.push({ id, name: src.name, site: src.site, feed, status: xml ? 'ok' : 'error' });
+  console.log(`${id}: ${xml ? 'ok' : 'ERRORE feed'} · nuove ${n}`);
 }
 
 for (const a of fresh) {
@@ -137,8 +141,13 @@ for (const a of fresh) {
   if (process.env.ANTHROPIC_API_KEY) try { c = await classifyLLM(a); } catch (e) { console.error('llm', e.message); }
   Object.assign(a, c);
 }
-const all = [...fresh, ...news].sort((x, y) => y.date.localeCompare(x.date)).slice(0, MAX_ITEMS);
-fs.writeFileSync(NEWS, JSON.stringify(all));
-fs.writeFileSync(SRC_INDEX, JSON.stringify({ checked: now, sources: index }, null, 1));
+// Scrive solo se qualcosa è cambiato: niente commit né ripubblicazione del sito a vuoto.
+if (fresh.length) {
+  const all = [...fresh, ...news].sort((x, y) => key(y).localeCompare(key(x))).slice(0, MAX_ITEMS);
+  fs.writeFileSync(NEWS, JSON.stringify(all));
+}
+const idx = JSON.stringify({ sources: index }, null, 1);
+let old = ''; try { old = fs.readFileSync(SRC_INDEX, 'utf8'); } catch {}
+if (idx !== old) fs.writeFileSync(SRC_INDEX, idx);
 await push(fresh.filter(a => !silent.has(a.source) && a.companies?.some(c => c.listed)));
-console.log(`nuove: ${fresh.length}`, index.map(s => `${s.id}:${s.status}`).join(' '));
+console.log(`totale nuove: ${fresh.length}`);

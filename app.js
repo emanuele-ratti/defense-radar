@@ -2,11 +2,15 @@ const VAPID_PUBLIC = 'BLX6JG6a659Ajjsk6tJO6PpnvrSSJzToFzBFVdU-xTTC2yqdHYTZA4TKIZ
 // owner/repo ricavati dall'indirizzo GitHub Pages (tuonome.github.io/defense-radar)
 const REPO = location.hostname.endsWith('github.io')
   ? `${location.hostname.split('.')[0]}/${location.pathname.split('/')[1]}` : 'TUONOME/defense-radar';
-const REFRESH_MS = 2 * 60 * 1000;
+const REFRESH_MS = 60 * 1000;      // ricarica notizie ogni minuto
+const BEAT_MS = 3 * 60 * 1000;      // stato controlli da GitHub ogni 3' (limite API: 60/ora)
 const EV = { contract: 'Appalto', innovation: 'Innovazione', funding: 'Round', 'm&a': 'M&A', partnership: 'Partnership', test: 'Test', delivery: 'Consegna', other: 'Altro' };
 const MODES = { listed: 'Quotate', startup: 'Startup', all: 'Tutte' };
 const st = { view: 'news', mode: 'listed', tags: new Set(), q: '', ev: '' };
-let news = [], sources = { sources: [] }, srcName = {}, known = null;
+let news = [], sources = { sources: [] }, srcName = {}, known = null, beat = null, beatAt = 0;
+const key = n => n.published || `${n.date}T00:00:00.000Z`;
+const localDay = n => n.published ? new Date(n.published).toLocaleDateString('sv-SE') : n.date;
+const hhmm = iso => new Date(iso).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
 
 const $ = id => document.getElementById(id);
 const h = s => String(s ?? '').replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
@@ -35,29 +39,30 @@ function renderNews() {
     k => st.tags.has(k), k => st.tags.has(k) ? st.tags.delete(k) : st.tags.add(k));
   let day = '';
   $('list').innerHTML = rows.map(n => {
-    const d = n.date !== day ? `<div class="day">${new Date(n.date).toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' })}</div>` : '';
-    day = n.date;
+    const ld = localDay(n);
+    const d = ld !== day ? `<div class="day">${new Date(ld + 'T12:00').toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' })}</div>` : '';
+    day = ld;
     const co = (n.companies || []).map(c => c.listed ? `<span class="tk" title="${h(c.name)} · ${h(c.exchange)}">${h(c.ticker)}</span>` : `<span>${h(c.name)}</span>`).join('');
     const isNew = n.added && n.added > lastVisit ? '<span class="new">Nuova</span>' : '';
     return `${d}<article><a href="${h(n.url)}" target="_blank" rel="noopener">${h(n.title)}</a><p>${h(n.summary)}</p>
-      <div class="meta">${isNew}${co}<span class="ev">${EV[n.event] || ''}</span><span>· ${h(srcName[n.source] || n.source)}</span></div></article>`;
+      <div class="meta">${isNew}${co}<span class="ev">${EV[n.event] || ''}</span><span>· ${n.published ? hhmm(n.published) + ' · ' : ''}${h(srcName[n.source] || n.source)}</span></div></article>`;
   }).join('') || '<div class="empty">Nessuna notizia con questi filtri.</div>';
 }
 
 function renderSources() {
-  const cnt = {};
-  news.forEach(n => cnt[n.source] = (cnt[n.source] || 0) + 1);
+  const cnt = {}, last = {};
+  news.forEach(n => { cnt[n.source] = (cnt[n.source] || 0) + 1; if (n.published && !(last[n.source] > n.published)) last[n.source] = n.published; });
   $('srclist').innerHTML = sources.sources.map(s => `<article class="src">
     <div><b>${h(s.name)}</b> <span class="${s.status === 'ok' ? 'ok' : 'err'}">${s.status === 'ok' ? '● attiva' : '● feed non trovato'}</span></div>
     <p><a href="${h(s.site)}" target="_blank" rel="noopener">${h(s.site.replace(/^https?:\/\//, ''))}</a> · ${cnt[s.id] || 0} notizie in archivio</p>
-    <div class="meta"><span>Controllata ${time(s.checked)}</span>
+    <div class="meta"><span>${last[s.id] ? 'Ultima notizia ' + time(last[s.id]) : ''}</span>
     <a class="rm" href="https://github.com/${REPO}/delete/main/data/sources/${encodeURIComponent(s.id)}.json" target="_blank" rel="noopener">Rimuovi</a></div></article>`).join('');
 }
 
 function render() {
   document.body.dataset.view = st.view;
   chips($('tabs'), [['news', 'Notizie'], ['sources', 'Fonti']], k => st.view === k, k => st.view = k);
-  $('updated').textContent = sources.checked ? `Ultimo controllo ${time(sources.checked)}` : '';
+  $('updated').innerHTML = beat ? `<span class="${beat.ok ? 'ok' : 'err'}">●</span> Ultimo controllo ${time(beat.at)}` : '';
   st.view === 'news' ? renderNews() : renderSources();
 }
 
@@ -67,11 +72,23 @@ async function load() {
     fetch(`data/news.json?t=${t}`).then(r => r.json()),
     fetch(`data/sources.json?t=${t}`).then(r => r.json()).catch(() => sources),
   ]);
+  n.sort((x, y) => key(y).localeCompare(key(x)));
+  if (Date.now() - beatAt > BEAT_MS) await heartbeat();
   if (known) alertNew(n.filter(x => !known.has(x.url) && isListed(x)));
   known = new Set(n.map(x => x.url));
   news = n; sources = s;
   srcName = Object.fromEntries(s.sources.map(x => [x.id, x.name]));
   render();
+}
+
+// Ultimo controllo eseguito, letto da GitHub Actions (indipendente dall'arrivo di notizie)
+async function heartbeat() {
+  beatAt = Date.now();
+  try {
+    const r = await (await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/poll.yml/runs?per_page=1&status=completed`)).json();
+    const w = r.workflow_runs?.[0];
+    if (w) beat = { at: w.updated_at, ok: w.conclusion === 'success' };
+  } catch { }
 }
 
 // Avviso sul PC mentre la pagina è aperta (non servono le chiavi)
