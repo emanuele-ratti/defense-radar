@@ -4,8 +4,8 @@
    "id": "defensepost",
    "name": "The Defense Post",
    "site": "https://thedefensepost.com",
-   "feed": null,
-   "status": "error"
+   "feed": "https://thedefensepost.com/feed/",
+   "status": "ok"
   },
   {
    "id": "militaryai",
