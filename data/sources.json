@@ -11,8 +11,8 @@
    "id": "militaryai",
    "name": "Military AI",
    "site": "https://militaryai.ai",
-   "feed": null,
-   "status": "error"
+   "feed": "https://militaryai.ai/feed/",
+   "status": "ok"
   },
   {
    "id": "nextgen",
