@@ -18,7 +18,7 @@
    "id": "nextgen",
    "name": "NextGen Defense",
    "site": "https://nextgendefense.com",
-   "feed": "https://nextgendefense.com/rss",
+   "feed": "https://nextgendefense.com/feed/",
    "status": "ok"
   }
  ]
